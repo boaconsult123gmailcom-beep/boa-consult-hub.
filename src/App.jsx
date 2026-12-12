@@ -1,5 +1,7 @@
 import {Routes,Route} from 'react-router-dom'
-import {Layout,Home,Article,Category,Gallery,Page} from './Public'
+import {Home,Category,Gallery,Page} from './Public'
+import Layout from './Layout'
+import Article from './Article'
 import Admin from './Admin'
 export default function App(){return(<Routes>
  <Route path="/admin/*" element={<Admin/>}/>
