@@ -1,0 +1,12 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply font-sans bg-white text-ink antialiased}
+h1,h2,h3{@apply font-serif}
+.btn{@apply inline-flex items-center justify-center rounded px-4 py-2 text-sm font-semibold bg-pine text-white hover:bg-deep transition-colors disabled:opacity-50}
+.btn-gold{@apply bg-gold text-ink hover:bg-[#b88f3a]}
+.btn-ghost{@apply bg-transparent text-pine border border-pine/30 hover:bg-pine/5}
+.input{@apply w-full rounded border border-black/20 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold}
+.prose-art{font-family:Newsreader,Georgia,serif;font-size:1.2rem;line-height:1.75;max-width:68ch}
+.prose-art p{margin:0 0 1.2em}.prose-art h2{font-size:1.7rem;font-weight:700;margin:1.6em 0 .5em}.prose-art h3{font-size:1.35rem;font-weight:700;margin:1.4em 0 .4em}
+.prose-art img,.prose-art video,.prose-art iframe{max-width:100%;border-radius:4px;margin:1em 0}.prose-art a{color:#0B3D2E;text-decoration:underline}.prose-art ul{list-style:disc;padding-left:1.4em;margin-bottom:1.2em}.prose-art ol{list-style:decimal;padding-left:1.4em;margin-bottom:1.2em}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}.ticker{animation:tick 40s linear infinite}
+@media(prefers-reduced-motion:reduce){.ticker{animation:none}}
