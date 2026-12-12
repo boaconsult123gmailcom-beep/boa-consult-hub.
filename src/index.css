@@ -8,5 +8,5 @@ h1,h2,h3{@apply font-serif}
 .prose-art{font-family:Newsreader,Georgia,serif;font-size:1.2rem;line-height:1.75;max-width:68ch}
 .prose-art p{margin:0 0 1.2em}.prose-art h2{font-size:1.7rem;font-weight:700;margin:1.6em 0 .5em}.prose-art h3{font-size:1.35rem;font-weight:700;margin:1.4em 0 .4em}
 .prose-art img,.prose-art video,.prose-art iframe{max-width:100%;border-radius:4px;margin:1em 0}.prose-art a{color:#0B3D2E;text-decoration:underline}.prose-art ul{list-style:disc;padding-left:1.4em;margin-bottom:1.2em}.prose-art ol{list-style:decimal;padding-left:1.4em;margin-bottom:1.2em}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}.ticker{animation:tick 40s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(calc(-100% / var(--n,2)))}}.ticker{animation:tick 60s linear infinite}.ticker:hover{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.ticker{animation:none}}
