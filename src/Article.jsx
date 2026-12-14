@@ -9,7 +9,7 @@ export default function Article(){
  useEffect(()=>{setA(null);(async()=>{const {data}=await live(supabase.from('articles').select('*,categories(name,slug)').eq('slug',slug)).maybeSingle();setA(data||false);if(!data)return
   seo(data.seo_title||data.title,data.seo_description||(data.excerpt||'').slice(0,160),data.featured_image)
   let c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)};c.href=`${location.origin}/article/${data.slug}`
-  supabase.rpc('increment_view',{aid:data.id});track(`/article/${slug}`,data.id)
+    track(`/article/${slug}`,data.id)
   supabase.from('comments').select('*').eq('article_id',data.id).eq('status','approved').order('created_at').then(({data})=>setCm(data||[]))
   supabase.rpc('like_count',{aid:data.id}).then(({data})=>setLikes(Number(data)||0))
   supabase.from('likes').select('article_id').eq('article_id',data.id).eq('visitor_id',visitor()).then(({data})=>setLiked(!!data?.length))
