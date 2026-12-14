@@ -16,7 +16,7 @@ export default function Article(){
   if(data.category_id)live(supabase.from('articles').select(COLS).eq('category_id',data.category_id).neq('id',data.id)).limit(3).then(({data})=>setRel(data||[]))})()},[slug])
  if(a===false)return <div className="max-w-xl mx-auto px-4 py-20 text-center"><h1 className="text-3xl font-bold">Article not found</h1><p className="mt-2 text-black/60">It may have been removed or is not published yet.</p><Link to="/" className="btn mt-6">Back to home</Link></div>
  if(!a)return <p className="p-10">Loading…</p>
- const hasBody=(a.content||'').replace(/<[^>]*>|&nbsp;/g,' ').trim().length>0
+  const hasBody=/<(img|video|iframe)/i.test(a.content||'')||(a.content||'').replace(/<[^>]*>|&nbsp;/g,' ').trim().length>0
  const paras=(a.excerpt||'').split(/\n+/).map(s=>s.trim()).filter(Boolean)
  const words=(hasBody?a.content.replace(/<[^>]*>/g,' '):a.excerpt||'').split(/\s+/).filter(Boolean).length
  const like=async()=>{if(liked){await supabase.from('likes').delete().eq('article_id',a.id).eq('visitor_id',visitor());setLikes(x=>x-1)}else{await supabase.from('likes').insert({article_id:a.id,visitor_id:visitor()});setLikes(x=>x+1)};setLiked(!liked)}
