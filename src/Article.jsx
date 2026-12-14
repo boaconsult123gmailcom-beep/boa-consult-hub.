@@ -28,8 +28,8 @@ export default function Article(){
   <h1 className="text-4xl md:text-5xl font-bold leading-tight mt-2">{a.title}</h1>
   {hasBody&&a.excerpt&&a.excerpt.length<=300&&<p className="font-serif text-xl md:text-2xl text-black/70 mt-4 leading-snug">{a.excerpt}</p>}
   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-black/60 mt-5 border-y py-3"><b className="text-ink">Chris Boa Consult</b><span>{fmt(a.published_at)}</span><span>{Math.max(1,Math.round(words/200))} min read</span><span>{a.views} reads</span></div>
-  {a.featured_image&&<img src={a.featured_image} alt={a.title} className="w-full mt-6 rounded"/>}
-  {hasBody?<div className="prose-art mt-8" dangerouslySetInnerHTML={{__html:a.content}}/>:<div className="prose-art mt-8">{paras.map((p,i)=><p key={i}>{p}</p>)}</div>}
+  {a.featured_image&&<img src={a.featured_image} alt={a.title} className="w-full mt-6 rounded"/>}  {a.excerpt&&(!hasBody||a.excerpt.length>300)&&<div className="prose-art mt-8">{paras.map((p,i)=><p key={i}>{p}</p>)}</div>}
+  {hasBody&&<div className="prose-art mt-8" dangerouslySetInnerHTML={{__html:a.content}}/>}
   <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t"><button onClick={like} className={`btn ${liked?'':'btn-ghost'}`}>{liked?'Liked':'Like'} ({likes})</button>
    <a className="btn btn-gold" href={waLink(a)} target="_blank" rel="noreferrer">Share on WhatsApp</a>
    <a className="btn btn-ghost" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl(a.slug))}`} target="_blank" rel="noreferrer">Share on Facebook</a>
